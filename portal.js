@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.2.3';
+  var VERSION = '0.3.0';
   if (window.__djspPortal) return; // load once
   window.__djspPortal = VERSION;
 
@@ -162,6 +162,21 @@
     bar.appendChild(progText);
     sections[0].box.parentNode.insertBefore(bar, sections[0].box);
 
+    // ---- Section tabs: a sidebar on wide screens, a scrolling strip on phones
+    var layout = el('div', 'djsp-layout');
+    var tabs = el('nav', 'djsp-tabs');
+    tabs.setAttribute('aria-label', 'Planning sections');
+    var stage = el('div', 'djsp-stage');
+    sections[0].box.parentNode.insertBefore(layout, sections[0].box);
+    layout.appendChild(tabs);
+    layout.appendChild(stage);
+    sections.forEach(function (s) { stage.appendChild(s.box); });
+    function setBarHeight() {
+      document.documentElement.style.setProperty('--djsp-bar-h', bar.offsetHeight + 'px');
+    }
+    setBarHeight();
+    window.addEventListener('resize', setBarHeight);
+
     // ---- Section menu -----------------------------------------------------
     var menu = el('div', 'djsp-menu');
     var menuList = el('ol', 'djsp-menu-list');
@@ -180,6 +195,17 @@
       menuList.appendChild(li);
       s.menuItem = li;
       s.menuCount = count;
+
+      var tab = el('button', 'djsp-tab');
+      tab.type = 'button';
+      tab.appendChild(el('span', 'djsp-tab-num', String(i + 1)));
+      tab.appendChild(el('span', 'djsp-tab-name', s.title));
+      var tabCount = el('span', 'djsp-tab-count', '');
+      tab.appendChild(tabCount);
+      tab.addEventListener('click', function () { show(i); });
+      tabs.appendChild(tab);
+      s.tab = tab;
+      s.tabCount = tabCount;
 
       // Banner-style header and Prev/Next buttons per section.
       s.box.classList.add('djsp-section');
@@ -272,6 +298,8 @@
         total += t; done += d;
         s.menuCount.textContent = t ? d + '/' + t : '';
         s.menuItem.classList.toggle('complete', t > 0 && d === t);
+        s.tabCount.textContent = t ? d + '/' + t : '';
+        s.tab.classList.toggle('complete', t > 0 && d === t);
       });
       var pct = total ? Math.round(done / total * 100) : 0;
       progFill.style.width = pct + '%';
@@ -285,9 +313,16 @@
       sections.forEach(function (s, j) {
         s.box.classList.toggle('djsp-off', j !== current);
         s.menuItem.classList.toggle('current', j === current);
+        s.tab.classList.toggle('current', j === current);
       });
       store(posKey, String(current));
       tally();
+      var ct = sections[current].tab;
+      if (tabs.scrollWidth > tabs.clientWidth) {
+        tabs.scrollLeft = ct.offsetLeft - (tabs.clientWidth - ct.offsetWidth) / 2;
+      } else if (tabs.scrollHeight > tabs.clientHeight) {
+        tabs.scrollTop = ct.offsetTop - (tabs.clientHeight - ct.offsetHeight) / 2;
+      }
       if (noScroll) return;
       saveNow();
       var top = bar.getBoundingClientRect().top + window.pageYOffset;
