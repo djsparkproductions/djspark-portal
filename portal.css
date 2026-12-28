@@ -20,7 +20,7 @@ html.djsp {
 }
 
 html.djsp body {
-  overflow-x: hidden;
+  overflow-x: clip; /* clip, not hidden: hidden would stop the bar and tabs from staying pinned */
   background-color: var(--bg) !important;
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
@@ -373,3 +373,7 @@ html.djsp .djsp-tab.current.complete .djsp-tab-count { color: #0e2a1e; }
   html.djsp .djsp-tab { flex: none; padding: 7px 10px; font-size: 13px; }
   html.djsp .djsp-tab-name { overflow: visible; }
 }
+
+/* DJEP's portal frame uses overflow:hidden, which stops sticky elements from pinning. */
+html.djsp #djep-page,
+html.djsp #djep-content { overflow: clip !important; display: flow-root; }

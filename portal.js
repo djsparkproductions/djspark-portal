@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.0';
+  var VERSION = '0.3.1';
   if (window.__djspPortal) return; // load once
   window.__djspPortal = VERSION;
 
