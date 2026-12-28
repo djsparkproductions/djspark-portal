@@ -377,3 +377,23 @@ html.djsp .djsp-tab.current.complete .djsp-tab-count { color: #0e2a1e; }
 /* DJEP's portal frame uses overflow:hidden, which stops sticky elements from pinning. */
 html.djsp #djep-page,
 html.djsp #djep-content { overflow: clip !important; display: flow-root; }
+
+/* ---------- Wide planner on laptops (v0.3.3) ----------
+   DJEP caps the portal at 800px. On wider screens, fill the window to the right
+   of DJEP's fixed left menu (which sits 72px left of #djep-page). */
+@media (min-width: 900px) {
+  html.djsp #djep-page {
+    width: auto !important; max-width: none !important;
+    margin: 0 24px 0 160px !important;
+  }
+  html.djsp #djep-content {
+    width: auto !important; max-width: 1300px !important;
+    margin-left: 70px !important; margin-right: 0 !important;
+  }
+  html.djsp .djep-planningformseditbox,
+  html.djsp #ep_form { width: auto !important; max-width: none !important; }
+  html.djsp .djsp-bar,
+  html.djsp .djsp-layout { max-width: none; }
+  html.djsp .djsp-layout { grid-template-columns: 240px minmax(0, 1fr); }
+  html.djsp .djsp-ptable-wrap { max-width: none; }
+}
