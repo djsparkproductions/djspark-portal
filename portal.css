@@ -397,3 +397,6 @@ html.djsp #djep-content { overflow: clip !important; display: flow-root; }
   html.djsp .djsp-layout { grid-template-columns: 240px minmax(0, 1fr); }
   html.djsp .djsp-ptable-wrap { max-width: none; }
 }
+
+/* Larger notes boxes (v0.3.4) */
+html.djsp .form-group textarea.djsp-notes { min-height: 160px; }

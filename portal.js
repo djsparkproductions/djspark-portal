@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.3';
+  var VERSION = '0.3.4';
   if (window.__djspPortal) return; // load once
   window.__djspPortal = VERSION;
 
@@ -262,6 +262,17 @@
           if (input && !input.placeholder) input.placeholder = headers[c] || rowTitle;
         });
         if (r > 0) row.setAttribute('data-row', rowTitle);
+      });
+    });
+
+    // ---- Hint text inside specific boxes (shown greyed out, never saved) -----
+    var HINTS = {
+      VENDORNOTES: 'Add any other vendor info or special notes here'
+    };
+    Object.keys(HINTS).forEach(function (name) {
+      $$('[name="' + name + '"]', main).forEach(function (f) {
+        if (!f.placeholder) f.placeholder = HINTS[name];
+        f.classList.add('djsp-notes');
       });
     });
 
