@@ -400,3 +400,11 @@ html.djsp #djep-content { overflow: clip !important; display: flow-root; }
 
 /* Larger notes boxes (v0.3.4) */
 html.djsp .form-group textarea.djsp-notes { min-height: 160px; }
+
+/* File uploads (v0.4.0) */
+html.djsp .djsp-upload { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+html.djsp .djsp-upload-btn { padding: 9px 14px; font-size: 14px; }
+html.djsp .djsp-upload-btn:disabled { opacity: .5; cursor: wait; }
+html.djsp .djsp-upload-status { font-size: 13px; color: var(--muted); }
+html.djsp .djsp-upload-status.ok { color: var(--ok); }
+html.djsp .djsp-upload-status.err { color: var(--warn); }

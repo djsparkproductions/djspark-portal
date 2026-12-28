@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.4';
+  var VERSION = '0.4.0';
   if (window.__djspPortal) return; // load once
   window.__djspPortal = VERSION;
 
@@ -275,6 +275,75 @@
         f.classList.add('djsp-notes');
       });
     });
+
+    // ---- File uploads (saved to DJ Spark's Google Drive) ----------------------
+    // The Apps Script web app saves the file in Drive and returns its link,
+    // which goes into the DJEP answer so Spark and the DJ see it on the event.
+    var UPLOAD_URL = '';
+    var UPLOADS = {
+      FLOORPLAN: 'Floor plan or layout'
+    };
+    var MAX_UPLOAD = 15 * 1024 * 1024;
+    if (UPLOAD_URL) {
+      Object.keys(UPLOADS).forEach(function (name) {
+        $$('[name="' + name + '"]', main).forEach(function (field) {
+          var wrap = el('div', 'djsp-upload');
+          var btn = el('button', 'djsp-btn djsp-btn-ghost djsp-upload-btn', 'Upload a file (PDF or photo)');
+          btn.type = 'button';
+          var picker = document.createElement('input');
+          picker.type = 'file';
+          picker.accept = 'application/pdf,image/*';
+          picker.style.display = 'none';
+          var status = el('span', 'djsp-upload-status', '');
+          wrap.appendChild(btn);
+          wrap.appendChild(picker);
+          wrap.appendChild(status);
+          field.parentNode.appendChild(wrap);
+          btn.addEventListener('click', function () { picker.click(); });
+          picker.addEventListener('change', function () {
+            var file = picker.files && picker.files[0];
+            picker.value = '';
+            if (!file) return;
+            var type = (file.type || '').toLowerCase();
+            if (!type && /\.hei[cf]$/i.test(file.name)) type = 'image/heic';
+            if (type !== 'application/pdf' && type.indexOf('image/') !== 0) {
+              status.textContent = 'Please choose a PDF or a photo.'; status.className = 'djsp-upload-status err'; return;
+            }
+            if (file.size > MAX_UPLOAD) {
+              status.textContent = 'That file is over 15 MB. Please choose a smaller one.'; status.className = 'djsp-upload-status err'; return;
+            }
+            btn.disabled = true;
+            status.textContent = 'Uploading ' + file.name + '\u2026'; status.className = 'djsp-upload-status';
+            var reader = new FileReader();
+            reader.onload = function () {
+              var data = String(reader.result).split(',')[1] || '';
+              fetch(UPLOAD_URL, {
+                method: 'POST',
+                body: JSON.stringify({ eventId: eventId, field: UPLOADS[name], filename: file.name, mimeType: type, data: data })
+              }).then(function (r) { return r.json(); }).then(function (res) {
+                btn.disabled = false;
+                if (!res || !res.ok) {
+                  status.textContent = (res && res.error) || 'Upload failed. Please try again.'; status.className = 'djsp-upload-status err'; return;
+                }
+                field.value = (field.value.trim() ? field.value.trim() + ' ' : '') + res.url;
+                ['input', 'change', 'keyup', 'blur'].forEach(function (t) { field.dispatchEvent(new Event(t, { bubbles: true })); });
+                status.textContent = 'Uploaded: ' + file.name; status.className = 'djsp-upload-status ok';
+                markDirty();
+                saveNow();
+              }).catch(function () {
+                btn.disabled = false;
+                status.textContent = 'Upload failed. Check your connection and try again.'; status.className = 'djsp-upload-status err';
+              });
+            };
+            reader.onerror = function () {
+              btn.disabled = false;
+              status.textContent = 'Could not read that file.'; status.className = 'djsp-upload-status err';
+            };
+            reader.readAsDataURL(file);
+          });
+        });
+      });
+    }
 
     // ---- Progress -----------------------------------------------------------
     function logicHidden(g, stop) {
