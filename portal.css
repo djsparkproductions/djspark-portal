@@ -183,7 +183,7 @@ html.djsp .form-group select { -webkit-appearance: none; appearance: none;
   background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50% !important;
   background-size: 5px 5px, 5px 5px !important; background-repeat: no-repeat !important;
 }
-html.djsp .form-group select option { color: #111; }
+html.djsp .form-group select option { color: #fff; background-color: var(--bg); }
 html.djsp ::placeholder { color: #6f6880; }
 
 /* Radio and checkbox answers become tappable pills */
