@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.4.1';
+  var VERSION = '0.4.2';
   if (window.__djspPortal) return; // load once
   window.__djspPortal = VERSION;
 
@@ -281,6 +281,7 @@
     // which goes into the DJEP answer so Spark and the DJ see it on the event.
     var UPLOAD_URL = 'https://script.google.com/macros/s/AKfycbyfB3gj3UQt0FdE47ovtGtgAO5qN28ji2m1rbp425Nn8icD-XdVUH8nsOlWYaH0LGWL/exec';
     var UPLOADS = {
+      COUPLEPHOTO: 'Couple photo',
       FLOORPLAN: 'Floor plan or layout'
     };
     var MAX_UPLOAD = 15 * 1024 * 1024;

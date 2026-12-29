@@ -14,6 +14,11 @@
     "c": "<p>Tell us about the two of you. This helps us personalize your announcements and music.</p>"
    },
    {
+    "n": "COUPLEPHOTO",
+    "t": "textbox",
+    "l": "Your favorite photo of the two of you (upload, or paste a link)"
+   },
+   {
     "n": "COUPLE",
     "t": "textboxgrid",
     "l": "Your contact info",
@@ -26,7 +31,7 @@
      "Pronouns",
      "Cell phone",
      "Email",
-     "Instagram / social"
+     "Instagram / social for tagging"
     ]
    },
    {
@@ -43,15 +48,6 @@
     "n": "INSPO",
     "t": "textbox",
     "l": "Pinterest or Canva inspiration board link (optional)"
-   },
-   {
-    "n": "SOCIALOK",
-    "t": "selectonehorizontal",
-    "l": "Can we post and tag you on social media from your wedding?",
-    "o": [
-     "Yes",
-     "No"
-    ]
    },
    {
     "n": "STORY",
@@ -178,7 +174,7 @@
    {
     "n": "FLOORPLAN",
     "t": "textbox",
-    "l": "Floor plan or layout link (optional)"
+    "l": "Floor plan or layout (upload a file, or paste a link)"
    }
   ]
  },
