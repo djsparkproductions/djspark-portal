@@ -123,6 +123,7 @@ html.djsb:not(.djsp) #djep-content .djep-upcomingmeetingsbox,
 html.djsb:not(.djsp) #djep-content .djep-welcometextbox {
   background: transparent !important; border: 0 !important; padding: 0 !important;
 }
+html.djsb:not(.djsp) #djep-contactbox { background: transparent !important; border: 0 !important; color: var(--b-text) !important; }
 html.djsb:not(.djsp) #djep-content fieldset { border: 1px solid var(--b-line) !important; border-radius: 10px; background: transparent !important; }
 html.djsb:not(.djsp) #djep-content legend { color: var(--b-muted) !important; background: transparent !important; }
 
@@ -150,7 +151,8 @@ html.djsb:not(.djsp) a.djep-eventdetailsbutton,
 html.djsb:not(.djsp) a.djep-paymentbutton,
 html.djsb:not(.djsp) #djep-content input[type=submit],
 html.djsb:not(.djsp) #djep-content input[type=button],
-html.djsb:not(.djsp) #djep-content button {
+html.djsb:not(.djsp) #djep-content button,
+html.djsb:not(.djsp) #djep-content .djep-widgetaction {
   display: inline-block;
   background: transparent !important;
   background-image: none !important;
