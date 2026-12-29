@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.4.2';
+  var VERSION = '0.4.3';
   if (window.__djspPortal) return; // load once
   window.__djspPortal = VERSION;
 
@@ -285,6 +285,28 @@
       FLOORPLAN: 'Floor plan or layout'
     };
     var MAX_UPLOAD = 15 * 1024 * 1024;
+    // Show a preview of uploaded Drive files (photos, and the first page of PDFs).
+    function driveIds(text) {
+      var ids = [], re = /drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]{20,})/g, m;
+      while ((m = re.exec(text || ''))) if (ids.indexOf(m[1]) < 0) ids.push(m[1]);
+      return ids;
+    }
+    function renderPreviews(field, box) {
+      box.innerHTML = '';
+      driveIds(field.value).forEach(function (id) {
+        var a = el('a', 'djsp-preview');
+        a.href = 'https://drive.google.com/file/d/' + id + '/view';
+        a.target = '_blank';
+        a.rel = 'noopener';
+        var img = document.createElement('img');
+        img.alt = 'Uploaded file preview';
+        img.loading = 'lazy';
+        img.src = 'https://drive.google.com/thumbnail?id=' + id + '&sz=w800';
+        img.onerror = function () { a.textContent = 'View uploaded file'; a.classList.add('djsp-preview-link'); };
+        a.appendChild(img);
+        box.appendChild(a);
+      });
+    }
     if (UPLOAD_URL) {
       Object.keys(UPLOADS).forEach(function (name) {
         $$('[name="' + name + '"]', main).forEach(function (field) {
@@ -300,6 +322,11 @@
           wrap.appendChild(picker);
           wrap.appendChild(status);
           field.parentNode.appendChild(wrap);
+          var previews = el('div', 'djsp-previews');
+          field.parentNode.appendChild(previews);
+          renderPreviews(field, previews);
+          field.addEventListener('change', function () { renderPreviews(field, previews); });
+          field.addEventListener('blur', function () { renderPreviews(field, previews); });
           btn.addEventListener('click', function () { picker.click(); });
           picker.addEventListener('change', function () {
             var file = picker.files && picker.files[0];
