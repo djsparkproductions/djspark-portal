@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.4.4';
+  var VERSION = '0.4.5';
   if (window.__djspPortal) return; // load once
   window.__djspPortal = VERSION;
 
@@ -160,6 +160,10 @@
     bar.appendChild(barInner);
     bar.appendChild(progWrap);
     bar.appendChild(progText);
+    // Fixed point just above the sticky bar, used to jump back to the top of the
+    // planner when the section changes (the bar itself moves while it's pinned).
+    var topAnchor = el('div', 'djsp-top-anchor');
+    sections[0].box.parentNode.insertBefore(topAnchor, sections[0].box);
     sections[0].box.parentNode.insertBefore(bar, sections[0].box);
 
     // ---- Section tabs: a sidebar on wide screens, a scrolling strip on phones
@@ -433,7 +437,7 @@
       }
       if (noScroll) return;
       saveNow();
-      var top = bar.getBoundingClientRect().top + window.pageYOffset;
+      var top = topAnchor.getBoundingClientRect().top + window.pageYOffset;
       window.scrollTo(0, Math.max(0, top - 4));
     }
 
