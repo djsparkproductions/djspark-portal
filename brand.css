@@ -20,7 +20,7 @@ html.djsb {
 }
 
 /* ---------- Left menu (all pages, planner included) ---------- */
-html.djsb #djep-navigation li { margin-bottom: 8px !important; list-style: none; }
+html.djsb #djep-navigation li { margin-bottom: 8px !important; list-style: none; background: transparent !important; background-image: none !important; border: 0 !important; box-shadow: none !important; }
 html.djsb #djep-navigation li a {
   display: block;
   background: rgba(14, 12, 19, 0.88) !important;
@@ -268,7 +268,7 @@ html.djsb .djsb-step i {
   }
   html.djsb:not(.djsp) #djep-navigation li { width: auto !important; float: none !important; margin: 0 !important; }
   html.djsb #djep-navigation li a { border-radius: 999px !important; }
-  html.djsb:not(.djsp) #djep-navigation a { width: auto !important; padding: 8px 12px !important; font-size: 12px !important; }
+  html.djsb:not(.djsp) #djep-navigation a { width: auto !important; height: auto !important; line-height: 1.2 !important; padding: 9px 14px !important; font-size: 12px !important; }
   html.djsb .djsb-steps { grid-template-columns: 1fr; }
   html.djsb .djsb-welcome h1.djsb-title { font-size: 24px !important; }
 }
