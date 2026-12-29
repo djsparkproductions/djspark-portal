@@ -6,9 +6,10 @@
  */
 (function () {
   'use strict';
-  var VERSION = '0.1.3';
+  var VERSION = '0.1.4';
   var FOR_EVERYONE = false;
   var ONLY_CLIENTS = ['449627']; // ZZ TEST Jordan Taylor
+  var ONLY_EVENTS = ['510835'];  // ZZ TEST - Jordan & Taylor's Wedding
 
   if (window.__djsbBrand) return; // load once
   window.__djsbBrand = VERSION;
@@ -32,6 +33,11 @@
       'portal.js mentions in page: ' + cmt.length + ' (' + cmt.join(', ') + ')',
       'scripts (' + scripts.length + '): ' + scripts.join(', '),
       'errors: ' + (errors.join(' ; ') || 'none'),
+      'clientIDspan ' + q('#clientIDspan') + ' | client ' + clientId() + ' | event ' + pageEventId(),
+      'section 2 html: ' + (function () {
+        var d = document.querySelectorAll('div[id^="planning_form_table_"]')[1];
+        return d ? d.outerHTML.replace(/\s+/g, ' ').replace(/<option[^>]*>[^<]*<\/option>/g, '').slice(0, 900) : '-';
+      })(),
       'body start: ' + document.body.innerHTML.replace(/\s+/g, ' ').slice(0, 300)
     ];
     var box = el('pre', null, lines.join('\n\n'));
@@ -61,10 +67,23 @@
     var s = document.getElementById('clientIDspan');
     var id = s ? s.textContent.trim() : '';
     try {
-      if (id) sessionStorage.setItem('djsbClient', id);
-      else id = sessionStorage.getItem('djsbClient') || '';
+      if (id) localStorage.setItem('djsbClient', id);
+      else id = localStorage.getItem('djsbClient') || '';
     } catch (e) {}
     return id;
+  }
+
+  function pageEventId() {
+    var m = location.search.match(/[?&]eventid=(\d+)/i);
+    if (m) return m[1];
+    var s = document.getElementById('upcomingeventid');
+    return s ? s.textContent.trim() : '';
+  }
+
+  function switchedOn() {
+    if (FOR_EVERYONE) return true;
+    if (ONLY_CLIENTS.indexOf(clientId()) >= 0) return true;
+    return ONLY_EVENTS.indexOf(pageEventId()) >= 0;
   }
 
   function eventInfo() {
@@ -159,7 +178,7 @@
 
   ready(function () {
     try {
-      if (!FOR_EVERYONE && ONLY_CLIENTS.indexOf(clientId()) < 0) return;
+      if (!switchedOn()) return;
       document.documentElement.classList.add('djsb');
       var box = document.querySelector('.djep-welcometextbox');
       if (box) welcome(box);

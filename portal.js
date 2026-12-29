@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.4.6';
+  var VERSION = '0.4.7';
   if (window.__djspPortal) return; // load once
   window.__djspPortal = VERSION;
 
@@ -38,9 +38,14 @@
     var portal = false;
     if (!main) {
       var t = $('form table[id^="planning_form_table_"]');
-      if (!t) { window.__djspStatus = 'no planner form found'; return; }
-      main = t.closest('form');
-      portal = true;
+      var d = $('form div[id^="planning_form_table_"]');
+      if (t) {
+        main = t.closest('form');
+        portal = true;
+      } else if (d) {
+        // Phones get DJEP's mobile portal, which uses the div layout inside the form.
+        main = d.closest('form');
+      } else { window.__djspStatus = 'no planner form found'; return; }
     }
     try {
       if (portal) normalizePortal(main);
@@ -135,7 +140,7 @@
       if (!hasInput && !bodyText) { s.box.classList.add('djsp-empty-section'); return false; }
       return true;
     });
-    if (sections.length < 2) return;
+    if (sections.length < 2) { window.__djspStatus = 'only ' + sections.length + ' sections found'; return; }
 
     document.documentElement.classList.add('djsp');
 
