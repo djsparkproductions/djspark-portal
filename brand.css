@@ -269,6 +269,7 @@ html.djsb .djsb-step i {
   html.djsb:not(.djsp) #djep-navigation li { width: auto !important; float: none !important; margin: 0 !important; }
   html.djsb #djep-navigation li a { border-radius: 999px !important; }
   html.djsb:not(.djsp) #djep-navigation a { width: auto !important; height: auto !important; line-height: 1.2 !important; padding: 9px 14px !important; font-size: 12px !important; }
+  html.djsb #djep-navbar { height: auto !important; min-height: 0 !important; }
   html.djsb .djsb-steps { grid-template-columns: 1fr; }
   html.djsb .djsb-welcome h1.djsb-title { font-size: 24px !important; }
 }
