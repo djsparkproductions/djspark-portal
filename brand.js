@@ -6,7 +6,7 @@
  */
 (function () {
   'use strict';
-  var VERSION = '0.1.4';
+  var VERSION = '0.1.5';
   var FOR_EVERYONE = false;
   var ONLY_CLIENTS = ['449627']; // ZZ TEST Jordan Taylor
   var ONLY_EVENTS = ['510835'];  // ZZ TEST - Jordan & Taylor's Wedding
@@ -33,6 +33,15 @@
       'portal.js mentions in page: ' + cmt.length + ' (' + cmt.join(', ') + ')',
       'scripts (' + scripts.length + '): ' + scripts.join(', '),
       'errors: ' + (errors.join(' ; ') || 'none'),
+      'page width ' + document.documentElement.scrollWidth + ' | wrappers: ' + (function () {
+        var f = document.querySelector('form#ep_form'), out = [];
+        for (var e = f; e && e !== document.body; e = e.parentElement) {
+          var cs = getComputedStyle(e);
+          out.push((e.id ? '#' + e.id : e.tagName.toLowerCase() + '.' + String(e.className).split(' ')[0]) +
+            ' w' + e.offsetWidth + ' x' + Math.round(e.getBoundingClientRect().left) + ' ml' + cs.marginLeft + ' pl' + cs.paddingLeft);
+        }
+        return out.join(' > ');
+      })(),
       'clientIDspan ' + q('#clientIDspan') + ' | client ' + clientId() + ' | event ' + pageEventId(),
       'section 2 html: ' + (function () {
         var d = document.querySelectorAll('div[id^="planning_form_table_"]')[1];

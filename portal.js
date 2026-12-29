@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.4.7';
+  var VERSION = '0.4.8';
   if (window.__djspPortal) return; // load once
   window.__djspPortal = VERSION;
 
@@ -107,6 +107,26 @@
     });
   }
 
+  // DJEP's mobile portal wraps the form in fixed-width, offset containers that run
+  // off the right side of a phone. On narrow screens, let every wrapper fit.
+  function fitPhone(main) {
+    if (window.innerWidth > 820) return;
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    for (var e = main; e && e !== document.body; e = e.parentElement) {
+      var cs = getComputedStyle(e);
+      if (e.offsetWidth > vw + 1 || parseFloat(cs.marginLeft) > 8 || parseFloat(cs.left) > 8 ||
+          cs.float !== 'none' || /px/.test(e.style.width || '')) {
+        e.style.setProperty('width', 'auto', 'important');
+        e.style.setProperty('max-width', '100%', 'important');
+        e.style.setProperty('margin-left', '0', 'important');
+        e.style.setProperty('margin-right', '0', 'important');
+        e.style.setProperty('left', 'auto', 'important');
+        e.style.setProperty('float', 'none', 'important');
+        e.style.setProperty('box-sizing', 'border-box', 'important');
+      }
+    }
+  }
+
   function init(main) {
     // Phones: DJEP's form page has no viewport tag, so it renders zoomed out.
     if (!$('meta[name="viewport"]')) {
@@ -125,7 +145,8 @@
     var boxes = $$('[data-djsp-section]', main);
     if (!boxes.length) boxes = $$('div[id^="planning_form_table_"]', main);
     var sections = boxes.map(function (box, i) {
-      var head = $('.new_tableheader', box);
+      var head = $('.new_tableheader', box) || $('.djepm-form-sections', box);
+      if (head) head.classList.add('new_tableheader'); // DJEP's mobile portal names it differently
       return {
         box: box,
         head: head,
@@ -143,6 +164,7 @@
     if (sections.length < 2) { window.__djspStatus = 'only ' + sections.length + ' sections found'; return; }
 
     document.documentElement.classList.add('djsp');
+    fitPhone(main);
 
     var formHeader = $('.formname_header', main);
     var titleBar = $('.djep-titlebar', main);
