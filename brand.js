@@ -6,7 +6,7 @@
  */
 (function () {
   'use strict';
-  var VERSION = '0.1.1';
+  var VERSION = '0.1.2';
   var FOR_EVERYONE = false;
   var ONLY_CLIENTS = ['449627']; // ZZ TEST Jordan Taylor
 
@@ -80,7 +80,7 @@
 
     if (ev) {
       var cta = el('div', 'djsb-cta');
-      var a1 = el('a', 'djsb-btn djsb-btn-primary', 'Open your ' + plan);
+      var a1 = el('a', 'djsb-btn djsb-btn-primary djsb-plan-link', 'Open your ' + plan);
       a1.href = 'planmyevent.asp?eventid=' + encodeURIComponent(ev.id);
       var a2 = el('a', 'djsb-btn', 'Event details');
       a2.href = 'eventdetails.asp?eventid=' + encodeURIComponent(ev.id);
@@ -104,12 +104,36 @@
     box.appendChild(steps);
   }
 
+  // "Plan My Event" goes straight into the plan's edit page, when the event has
+  // a plan the couple can still edit. Otherwise the button keeps DJEP's link.
+  function directPlanLinks() {
+    var links = [].slice.call(document.querySelectorAll('a.djep-planeventbutton, a.djsb-plan-link'));
+    var byEvent = {};
+    links.forEach(function (a) {
+      var m = (a.getAttribute('href') || '').match(/planmyevent\.asp\?eventid=(\d+)/i);
+      if (m) (byEvent[m[1]] = byEvent[m[1]] || []).push(a);
+    });
+    Object.keys(byEvent).forEach(function (id) {
+      var editUrl = 'planningforms.asp?action=edit_primary_planning_form&eventid=' + id;
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', 'planmyevent.asp?eventid=' + id);
+      xhr.onload = function () {
+        if (xhr.status !== 200) return;
+        if (xhr.responseText.indexOf('action=edit_primary_planning_form&eventid=' + id) < 0 &&
+            xhr.responseText.indexOf('action=edit_primary_planning_form&amp;eventid=' + id) < 0) return;
+        byEvent[id].forEach(function (a) { a.href = editUrl; });
+      };
+      xhr.send();
+    });
+  }
+
   ready(function () {
     try {
       if (!FOR_EVERYONE && ONLY_CLIENTS.indexOf(clientId()) < 0) return;
       document.documentElement.classList.add('djsb');
       var box = document.querySelector('.djep-welcometextbox');
       if (box) welcome(box);
+      directPlanLinks();
     } catch (err) {
       document.documentElement.classList.remove('djsb');
       if (window.console) console.warn('DJ Spark brand theme off:', err);

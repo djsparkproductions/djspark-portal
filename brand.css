@@ -175,6 +175,17 @@ html.djsb:not(.djsp) #djep-content input[type=submit] {
   background: linear-gradient(135deg, var(--b-accent), var(--b-accent-dark)) !important;
   border-color: transparent !important;
 }
+/* Edit / View buttons on the Plan My Event page */
+html.djsb:not(.djsp) #djep-content a[href*="planningforms.asp"] {
+  display: inline-block; background: transparent !important; background-image: none !important;
+  color: #fff !important; border: 1px solid var(--b-accent) !important; border-radius: 999px !important;
+  box-shadow: none !important; text-shadow: none !important; font-weight: 700 !important;
+  padding: 7px 16px !important; height: auto !important; width: auto !important; line-height: 1.2 !important;
+  text-decoration: none !important;
+}
+html.djsb:not(.djsp) #djep-content a[href*="edit_primary_planning_form"] {
+  background: linear-gradient(135deg, var(--b-accent), var(--b-accent-dark)) !important; border-color: transparent !important;
+}
 html.djsb:not(.djsp) a.djep-eventdetailsbutton:hover,
 html.djsb:not(.djsp) a.djep-paymentbutton:hover { background: rgba(194, 91, 255, 0.15) !important; }
 
