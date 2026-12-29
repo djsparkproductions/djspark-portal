@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.4.5';
+  var VERSION = '0.4.6';
   if (window.__djspPortal) return; // load once
   window.__djspPortal = VERSION;
 
@@ -38,14 +38,16 @@
     var portal = false;
     if (!main) {
       var t = $('form table[id^="planning_form_table_"]');
-      if (!t) return;
+      if (!t) { window.__djspStatus = 'no planner form found'; return; }
       main = t.closest('form');
       portal = true;
     }
     try {
       if (portal) normalizePortal(main);
       init(main);
+      window.__djspStatus = 'ok';
     } catch (err) {
+      window.__djspStatus = 'error: ' + (err && err.message) + ' @ ' + String(err && err.stack || '').split('\n').slice(0, 3).join(' | ');
       // Fall back to DJEP's plain form.
       document.documentElement.classList.remove('djsp');
       if (window.console) console.warn('[djsp] disabled:', err);

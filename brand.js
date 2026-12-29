@@ -6,12 +6,42 @@
  */
 (function () {
   'use strict';
-  var VERSION = '0.1.2';
+  var VERSION = '0.1.3';
   var FOR_EVERYONE = false;
   var ONLY_CLIENTS = ['449627']; // ZZ TEST Jordan Taylor
 
   if (window.__djsbBrand) return; // load once
   window.__djsbBrand = VERSION;
+
+  // Troubleshooting: add #djspdebug to the page address to see what loaded.
+  var errors = [];
+  window.addEventListener('error', function (e) {
+    errors.push((e.message || 'error') + ' (' + String(e.filename || '').split('/').pop() + ':' + e.lineno + ')');
+  });
+  function debugPanel() {
+    var q = function (s) { return document.querySelectorAll(s).length; };
+    var scripts = [].slice.call(document.scripts).map(function (x) { return x.src ? x.src.split('/').pop() : 'inline'; });
+    var cmt = document.body.innerHTML.match(/portal\.js[^"'<]{0,20}/g) || [];
+    var lines = [
+      'brand ' + VERSION + ' | portal ' + (window.__djspPortal || 'NOT LOADED') + ' | status ' + (window.__djspStatus || '-'),
+      'html class: ' + document.documentElement.className,
+      'width ' + window.innerWidth + ' | title: ' + document.title,
+      'UA: ' + navigator.userAgent,
+      'form_maincontainer ' + q('#form_maincontainer') + ' | ep_form ' + q('form#ep_form') + ' | forms ' + q('form') +
+        ' | planner tables ' + q('table[id^="planning_form_table_"]') + ' | divs ' + q('div[id^="planning_form_table_"]'),
+      'portal.js mentions in page: ' + cmt.length + ' (' + cmt.join(', ') + ')',
+      'scripts (' + scripts.length + '): ' + scripts.join(', '),
+      'errors: ' + (errors.join(' ; ') || 'none'),
+      'body start: ' + document.body.innerHTML.replace(/\s+/g, ' ').slice(0, 300)
+    ];
+    var box = el('pre', null, lines.join('\n\n'));
+    box.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;max-height:90vh;overflow:auto;margin:0;' +
+      'padding:10px;background:#fff;color:#000;font:11px/1.35 monospace;white-space:pre-wrap;word-break:break-all;';
+    document.body.appendChild(box);
+  }
+  if (/djspdebug/.test(location.hash + location.search)) {
+    window.addEventListener('load', function () { setTimeout(debugPanel, 1500); });
+  }
 
   function ready(fn) {
     if (document.readyState !== 'loading') fn();
