@@ -104,6 +104,28 @@ html.djsb:not(.djsp) .djep-singleeventdiv {
   margin-bottom: 12px !important;
 }
 
+/* Info boxes (Event Details, Payments) */
+html.djsb:not(.djsp) #djep-content div[class^="djep-"][class$="box"] {
+  background: var(--b-card) !important;
+  background-image: none !important;
+  border: 1px solid var(--b-line) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  padding: 0 14px 12px !important;
+  margin-bottom: 12px !important;
+  box-sizing: border-box;
+}
+html.djsb:not(.djsp) #djep-content div[class^="djep-"][class$="box"] .djep-titlebar,
+html.djsb:not(.djsp) #djep-content div[class^="djep-"][class$="box"] .djep-titlebarsmall { margin-top: 12px !important; }
+html.djsb:not(.djsp) #djep-content .djep-eventlistbox,
+html.djsb:not(.djsp) #djep-content .djep-latestemailsbox,
+html.djsb:not(.djsp) #djep-content .djep-upcomingmeetingsbox,
+html.djsb:not(.djsp) #djep-content .djep-welcometextbox {
+  background: transparent !important; border: 0 !important; padding: 0 !important;
+}
+html.djsb:not(.djsp) #djep-content fieldset { border: 1px solid var(--b-line) !important; border-radius: 10px; background: transparent !important; }
+html.djsb:not(.djsp) #djep-content legend { color: var(--b-muted) !important; background: transparent !important; }
+
 /* Date badge */
 html.djsb:not(.djsp) .calendar {
   background: var(--b-bg) !important;

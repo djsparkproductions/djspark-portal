@@ -6,7 +6,7 @@
  */
 (function () {
   'use strict';
-  var VERSION = '0.1.0';
+  var VERSION = '0.1.1';
   var FOR_EVERYONE = false;
   var ONLY_CLIENTS = ['449627']; // ZZ TEST Jordan Taylor
 
@@ -25,9 +25,16 @@
     return e;
   }
 
+  // Some pages (Event Details, Make a Payment) don't show the client ID, so
+  // remember it from the pages that do (Home is always the first page).
   function clientId() {
     var s = document.getElementById('clientIDspan');
-    return s ? s.textContent.trim() : '';
+    var id = s ? s.textContent.trim() : '';
+    try {
+      if (id) sessionStorage.setItem('djsbClient', id);
+      else id = sessionStorage.getItem('djsbClient') || '';
+    } catch (e) {}
+    return id;
   }
 
   function eventInfo() {
