@@ -1,0 +1,250 @@
+/*
+ * DJ Spark Productions: brand theme for every page of the DJEP client portal
+ * (Home, My Events, My Profile, Contact, Event Details, Payments).
+ * Loaded from DJEP's "Custom Scripting Code" setting. Everything is scoped to
+ * html.djsb, which brand.js adds only for clients it is switched on for.
+ * The planner page has its own theme (portal.css, html.djsp); here only the
+ * left menu is styled on that page.
+ */
+
+html.djsb {
+  --b-bg: #0e0c13;
+  --b-panel: rgba(17, 14, 24, 0.94);
+  --b-card: #1d1827;
+  --b-line: #33294a;
+  --b-text: #ece8f3;
+  --b-muted: #a99cbd;
+  --b-accent: #c25bff;
+  --b-accent-dark: #8e3fd0;
+  --b-radius: 16px;
+}
+
+/* ---------- Left menu (all pages, planner included) ---------- */
+html.djsb #djep-navigation li { margin-bottom: 8px !important; list-style: none; }
+html.djsb #djep-navigation li a {
+  display: block;
+  background: rgba(14, 12, 19, 0.88) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border: 1px solid var(--b-line) !important;
+  border-radius: 12px 0 0 12px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.2px;
+  text-shadow: none !important;
+  transition: background-color .15s, border-color .15s;
+}
+html.djsb #djep-navigation li a:hover { background: rgba(60, 30, 90, 0.92) !important; border-color: var(--b-accent) !important; }
+html.djsb #djep-navigation li.selected a {
+  background: linear-gradient(135deg, var(--b-accent), var(--b-accent-dark)) !important;
+  border-color: var(--b-accent) !important;
+  color: #fff !important;
+}
+
+/* ---------- Content pages (not the planner) ---------- */
+html.djsb:not(.djsp) body {
+  color: var(--b-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+}
+html.djsb:not(.djsp) #djep-content {
+  background: var(--b-panel) !important;
+  background-image: none !important;
+  color: var(--b-text) !important;
+  border: 1px solid var(--b-line) !important;
+  border-radius: var(--b-radius) !important;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5) !important;
+  padding: 26px 28px 30px !important;
+  box-sizing: border-box;
+  backdrop-filter: blur(6px);
+}
+html.djsb:not(.djsp) #djep-content,
+html.djsb:not(.djsp) #djep-content p,
+html.djsb:not(.djsp) #djep-content td,
+html.djsb:not(.djsp) #djep-content th,
+html.djsb:not(.djsp) #djep-content li,
+html.djsb:not(.djsp) #djep-content label,
+html.djsb:not(.djsp) #djep-content span,
+html.djsb:not(.djsp) #djep-content div { color: var(--b-text); font-family: inherit !important; }
+html.djsb:not(.djsp) #djep-content a { color: #e5b8ff; }
+html.djsb:not(.djsp) #djep-content .djep-h1,
+html.djsb:not(.djsp) #djep-content .djep-h2,
+html.djsb:not(.djsp) #djep-content h1,
+html.djsb:not(.djsp) #djep-content h2,
+html.djsb:not(.djsp) #djep-content h3 { color: #fff !important; font-family: inherit !important; letter-spacing: .2px; }
+
+/* Section title bars */
+html.djsb:not(.djsp) .djep-titlebar,
+html.djsb:not(.djsp) .djep-titlebarsmall {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--b-line) !important;
+  color: var(--b-accent) !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  padding: 0 0 8px !important;
+  margin: 22px 0 12px !important;
+  text-shadow: none !important;
+}
+html.djsb:not(.djsp) .djep-eventlistbox,
+html.djsb:not(.djsp) .djep-latestemailsbox,
+html.djsb:not(.djsp) .djep-upcomingmeetingsbox {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html.djsb:not(.djsp) .djep-singleeventdiv {
+  background: var(--b-card) !important;
+  border: 1px solid var(--b-line) !important;
+  border-radius: 12px !important;
+  padding: 14px !important;
+  margin-bottom: 12px !important;
+}
+
+/* Date badge */
+html.djsb:not(.djsp) .calendar {
+  background: var(--b-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--b-line) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+html.djsb:not(.djsp) .calendar .month {
+  background: var(--b-accent-dark) !important;
+  background-image: none !important;
+  color: #fff !important;
+  text-shadow: none !important;
+}
+html.djsb:not(.djsp) .calendar .day { color: #fff !important; text-shadow: none !important; }
+html.djsb:not(.djsp) .calendar .year { color: var(--b-muted) !important; }
+
+/* Buttons */
+html.djsb:not(.djsp) a.djep-planeventbutton,
+html.djsb:not(.djsp) a.djep-eventdetailsbutton,
+html.djsb:not(.djsp) a.djep-paymentbutton,
+html.djsb:not(.djsp) #djep-content input[type=submit],
+html.djsb:not(.djsp) #djep-content input[type=button],
+html.djsb:not(.djsp) #djep-content button {
+  display: inline-block;
+  background: transparent !important;
+  background-image: none !important;
+  color: #fff !important;
+  border: 1px solid var(--b-accent) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  font-weight: 700 !important;
+  font-family: inherit !important;
+  padding: 9px 16px !important;
+  margin: 0 6px 6px 0 !important;
+  height: auto !important;
+  width: auto !important;
+  line-height: 1.2 !important;
+  cursor: pointer;
+}
+html.djsb:not(.djsp) a.djep-planeventbutton,
+html.djsb:not(.djsp) #djep-content input[type=submit] {
+  background: linear-gradient(135deg, var(--b-accent), var(--b-accent-dark)) !important;
+  border-color: transparent !important;
+}
+html.djsb:not(.djsp) a.djep-eventdetailsbutton:hover,
+html.djsb:not(.djsp) a.djep-paymentbutton:hover { background: rgba(194, 91, 255, 0.15) !important; }
+
+/* Forms and tables (Profile, Contact, Payments) */
+html.djsb:not(.djsp) #djep-content input[type=text],
+html.djsb:not(.djsp) #djep-content input[type=email],
+html.djsb:not(.djsp) #djep-content input[type=tel],
+html.djsb:not(.djsp) #djep-content input[type=password],
+html.djsb:not(.djsp) #djep-content input:not([type]),
+html.djsb:not(.djsp) #djep-content select,
+html.djsb:not(.djsp) #djep-content textarea {
+  background: var(--b-bg) !important;
+  color: #fff !important;
+  border: 1px solid var(--b-line) !important;
+  border-radius: 8px !important;
+  padding: 7px 9px !important;
+  box-shadow: none !important;
+}
+html.djsb:not(.djsp) #djep-content select option { color: #fff; background-color: var(--b-bg); }
+html.djsb:not(.djsp) #djep-content input:focus,
+html.djsb:not(.djsp) #djep-content select:focus,
+html.djsb:not(.djsp) #djep-content textarea:focus { outline: 2px solid var(--b-accent); outline-offset: 1px; }
+html.djsb:not(.djsp) #djep-content table { background: transparent !important; border-color: var(--b-line) !important; }
+html.djsb:not(.djsp) #djep-content th,
+html.djsb:not(.djsp) #djep-content thead td {
+  background: var(--b-card) !important;
+  background-image: none !important;
+  color: var(--b-muted) !important;
+  border-color: var(--b-line) !important;
+}
+html.djsb:not(.djsp) #djep-content tr,
+html.djsb:not(.djsp) #djep-content td { background-color: transparent !important; border-color: var(--b-line) !important; }
+
+/* ---------- Branded welcome box (home page) ---------- */
+html.djsb .djep-welcometextbox.djsb-welcome { background: transparent !important; border: 0 !important; padding: 0 !important; }
+html.djsb .djsb-eyebrow {
+  color: var(--b-accent) !important; font-size: 12px; font-weight: 800;
+  letter-spacing: 2px; text-transform: uppercase; margin: 0 0 6px;
+}
+html.djsb .djsb-welcome h1.djsb-title { font-size: 30px !important; line-height: 1.15; margin: 0 0 10px !important; font-weight: 800; }
+html.djsb .djsb-date {
+  display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  margin: 0 0 14px; font-weight: 700;
+}
+html.djsb .djsb-chip {
+  background: rgba(194, 91, 255, 0.16); color: #f0d6ff !important;
+  border: 1px solid rgba(194, 91, 255, 0.4); border-radius: 999px;
+  padding: 3px 10px; font-size: 13px; font-weight: 700;
+}
+html.djsb .djsb-lead { color: var(--b-muted) !important; font-size: 15px; line-height: 1.5; margin: 0 0 18px; max-width: 640px; }
+html.djsb .djsb-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; }
+html.djsb a.djsb-btn {
+  display: inline-block; text-decoration: none !important;
+  padding: 12px 22px; border-radius: 999px; font-weight: 800; font-size: 15px;
+  color: #fff !important; border: 1px solid var(--b-accent);
+}
+html.djsb a.djsb-btn-primary {
+  background: linear-gradient(135deg, var(--b-accent), var(--b-accent-dark));
+  border-color: transparent; box-shadow: 0 8px 22px rgba(194, 91, 255, 0.35);
+}
+html.djsb a.djsb-btn:hover { filter: brightness(1.1); }
+html.djsb .djsb-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 6px; }
+html.djsb .djsb-step {
+  background: var(--b-card); border: 1px solid var(--b-line); border-radius: 12px; padding: 12px 14px;
+}
+html.djsb .djsb-step b { display: block; color: #fff !important; font-size: 14px; margin-bottom: 3px; }
+html.djsb .djsb-step span { color: var(--b-muted) !important; font-size: 13px; line-height: 1.4; }
+html.djsb .djsb-step i {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%; margin-bottom: 6px;
+  background: var(--b-accent-dark); color: #fff !important; font-style: normal; font-size: 12px; font-weight: 800;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 820px) {
+  html.djsb:not(.djsp) #djep-page,
+  html.djsb:not(.djsp) #djep-content {
+    width: auto !important; max-width: 100% !important;
+    margin-left: 0 !important; margin-right: 0 !important;
+    float: none !important; box-sizing: border-box;
+  }
+  html.djsb:not(.djsp) #djep-content { padding: 18px 14px 22px !important; border-radius: 14px !important; margin: 0 6px !important; }
+  html.djsb:not(.djsp) #djep-header img { width: 160px !important; height: 160px !important; }
+  html.djsb:not(.djsp) #djep-navbar {
+    width: auto !important; float: none !important; position: static !important;
+    margin: 0 6px 10px !important;
+  }
+  html.djsb:not(.djsp) #djep-navigation {
+    display: flex !important; flex-wrap: wrap; gap: 6px; width: auto !important;
+    margin: 0 !important; padding: 0 !important;
+  }
+  html.djsb:not(.djsp) #djep-navigation li { width: auto !important; float: none !important; margin: 0 !important; }
+  html.djsb #djep-navigation li a { border-radius: 999px !important; }
+  html.djsb:not(.djsp) #djep-navigation a { width: auto !important; padding: 8px 12px !important; font-size: 12px !important; }
+  html.djsb .djsb-steps { grid-template-columns: 1fr; }
+  html.djsb .djsb-welcome h1.djsb-title { font-size: 24px !important; }
+}
