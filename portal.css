@@ -307,7 +307,7 @@ html.djsp table.djsp-ptable > tbody > tr > td.djsp-banner + td { display: none; 
   }
   /* flow-root (for the pinned bar) makes the box sit beside DJEP's floated mobile
      elements, pushing it off the right edge. Clear them so it starts at the left. */
-  html.djsp #djep-content { padding: 0 6px !important; clear: both !important; }
+  html.djsp #djep-content { padding: 0 6px !important; clear: both !important; display: block !important; }
   html.djsp #djep-navbar {
     width: auto !important; float: none !important; position: static !important;
     margin: 0 6px 8px !important;

@@ -6,7 +6,7 @@
  */
 (function () {
   'use strict';
-  var VERSION = '0.1.5';
+  var VERSION = '0.1.6';
   var FOR_EVERYONE = false;
   var ONLY_CLIENTS = ['449627']; // ZZ TEST Jordan Taylor
   var ONLY_EVENTS = ['510835'];  // ZZ TEST - Jordan & Taylor's Wedding
@@ -41,6 +41,17 @@
             ' w' + e.offsetWidth + ' x' + Math.round(e.getBoundingClientRect().left) + ' ml' + cs.marginLeft + ' pl' + cs.paddingLeft);
         }
         return out.join(' > ');
+      })(),
+      'content box: ' + (function () {
+        var c = document.getElementById('djep-content');
+        if (!c) return '-';
+        var cs = getComputedStyle(c);
+        var sib = [].slice.call(c.parentElement.children).map(function (x) {
+          var xs = getComputedStyle(x);
+          return (x.id || x.tagName.toLowerCase()) + '[' + xs.float + ',' + xs.position + ',' + xs.display + ',w' + x.offsetWidth + ',x' + Math.round(x.getBoundingClientRect().left) + ']';
+        }).join(' ');
+        return 'x' + Math.round(c.getBoundingClientRect().left) + ' disp ' + cs.display + ' pos ' + cs.position + ' left ' + cs.left +
+          ' tf ' + cs.transform + ' clear ' + cs.clear + ' | siblings: ' + sib;
       })(),
       'clientIDspan ' + q('#clientIDspan') + ' | client ' + clientId() + ' | event ' + pageEventId(),
       'section 2 html: ' + (function () {
