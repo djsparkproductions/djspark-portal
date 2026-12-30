@@ -445,10 +445,9 @@ html.djsp .djsp-menu-head { display: none; }
     border-left: 0; border-top: 1px solid var(--line); border-radius: 18px 18px 0 0;
     padding: 8px 12px calc(16px + env(safe-area-inset-bottom));
   }
-  html.djsp .djsp-menu.open .djsp-menu-head {
-    display: block; position: absolute; left: 0; right: 0; bottom: 75vh; z-index: 1;
-    margin-bottom: -1px; padding: 14px 16px 10px; text-align: center;
-    background: var(--panel); border-radius: 18px 18px 0 0; border-top: 1px solid var(--line);
+  html.djsp .djsp-menu-head {
+    display: block; position: sticky; top: -8px; z-index: 1; margin: -8px -12px 6px; padding: 14px 16px 10px;
+    text-align: center; background: var(--panel);
     font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent);
   }
   html.djsp .djsp-menu-item { min-height: 48px; box-sizing: border-box; font-size: 15px; }

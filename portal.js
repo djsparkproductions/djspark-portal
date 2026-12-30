@@ -220,8 +220,9 @@
     document.body.appendChild(menu);
     menu.setAttribute('role', 'dialog');
     menu.setAttribute('aria-label', 'All sections');
-    var menuHead = el('div', 'djsp-menu-head', 'Jump to a section');
-    menuList.parentNode.insertBefore(menuHead, menuList);
+    var menuHead = el('li', 'djsp-menu-head', 'Jump to a section');
+    menuHead.setAttribute('role', 'presentation');
+    menuList.appendChild(menuHead);
     function openMenu() {
       menu.classList.add('open');
       picker.setAttribute('aria-expanded', 'true');
