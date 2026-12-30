@@ -6,7 +6,7 @@
  */
 (function () {
   'use strict';
-  var VERSION = '0.1.7';
+  var VERSION = '0.1.8';
   var FOR_EVERYONE = false;
   var ONLY_CLIENTS = ['449627']; // ZZ TEST Jordan Taylor
   var ONLY_EVENTS = ['510835'];  // ZZ TEST - Jordan & Taylor's Wedding
@@ -198,6 +198,16 @@
 
   // DJEP's mobile portal pushes the content box ~70px right, off the edge of the
   // screen. On phones, pin it to the left edge (the planner does the same).
+  // DJEP's full-site ("browser mode") pages have no viewport tag, so phones show
+  // them zoomed out at laptop width. Add one so the phone layout applies.
+  function addViewport() {
+    if (document.querySelector('meta[name="viewport"]')) return;
+    var m = document.createElement('meta');
+    m.name = 'viewport';
+    m.content = 'width=device-width, initial-scale=1';
+    document.head.appendChild(m);
+  }
+
   function fitPhone() {
     if (window.innerWidth > 820 || document.documentElement.classList.contains('djsp')) return;
     var c = document.getElementById('djep-content');
@@ -215,6 +225,7 @@
     try {
       if (!switchedOn()) return;
       document.documentElement.classList.add('djsb');
+      addViewport();
       var box = document.querySelector('.djep-welcometextbox');
       if (box) welcome(box);
       directPlanLinks();
