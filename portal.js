@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.4.10';
+  var VERSION = '0.5.0';
   if (window.__djspPortal) return; // load once
   window.__djspPortal = VERSION;
 
@@ -218,8 +218,37 @@
     var menuList = el('ol', 'djsp-menu-list');
     menu.appendChild(menuList);
     document.body.appendChild(menu);
-    menuBtn.addEventListener('click', function () { menu.classList.toggle('open'); });
-    menu.addEventListener('click', function (e) { if (e.target === menu) menu.classList.remove('open'); });
+    menu.setAttribute('role', 'dialog');
+    menu.setAttribute('aria-label', 'All sections');
+    var menuHead = el('div', 'djsp-menu-head', 'Jump to a section');
+    menuList.parentNode.insertBefore(menuHead, menuList);
+    function openMenu() {
+      menu.classList.add('open');
+      picker.setAttribute('aria-expanded', 'true');
+      var cur = sections[current] && sections[current].menuItem;
+      if (cur) { cur.focus(); cur.scrollIntoView({ block: 'nearest' }); }
+    }
+    function closeMenu() {
+      menu.classList.remove('open');
+      picker.setAttribute('aria-expanded', 'false');
+    }
+    menuBtn.addEventListener('click', function () { menu.classList.contains('open') ? closeMenu() : openMenu(); });
+    menu.addEventListener('click', function (e) { if (e.target === menu) closeMenu(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) closeMenu(); });
+
+    // Phones: one button showing the current section; tap it to see every section.
+    var picker = el('button', 'djsp-picker');
+    picker.type = 'button';
+    picker.setAttribute('aria-haspopup', 'dialog');
+    picker.setAttribute('aria-expanded', 'false');
+    var pickerStep = el('span', 'djsp-picker-step', '');
+    var pickerName = el('span', 'djsp-picker-name', '');
+    var pickerAll = el('span', 'djsp-picker-all', 'All sections');
+    picker.appendChild(pickerStep);
+    picker.appendChild(pickerName);
+    picker.appendChild(pickerAll);
+    picker.addEventListener('click', openMenu);
+    tabs.appendChild(picker);
 
     sections.forEach(function (s, i) {
       var li = el('li', 'djsp-menu-item');
@@ -227,7 +256,12 @@
       var count = el('span', 'djsp-menu-count', '');
       li.appendChild(name);
       li.appendChild(count);
-      li.addEventListener('click', function () { show(i); menu.classList.remove('open'); });
+      li.setAttribute('role', 'button');
+      li.tabIndex = 0;
+      li.addEventListener('click', function () { show(i); closeMenu(); });
+      li.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); closeMenu(); }
+      });
       menuList.appendChild(li);
       s.menuItem = li;
       s.menuCount = count;
@@ -461,6 +495,8 @@
       });
       store(posKey, String(current));
       tally();
+      pickerStep.textContent = (current + 1) + ' of ' + sections.length;
+      pickerName.textContent = sections[current].title;
       var ct = sections[current].tab;
       if (tabs.scrollWidth > tabs.clientWidth) {
         tabs.scrollLeft = ct.offsetLeft - (tabs.clientWidth - ct.offsetWidth) / 2;
