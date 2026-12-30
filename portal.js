@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.4.8';
+  var VERSION = '0.4.9';
   if (window.__djspPortal) return; // load once
   window.__djspPortal = VERSION;
 
@@ -114,7 +114,7 @@
     var vw = document.documentElement.clientWidth || window.innerWidth;
     for (var e = main; e && e !== document.body; e = e.parentElement) {
       var cs = getComputedStyle(e);
-      if (e.offsetWidth > vw + 1 || parseFloat(cs.marginLeft) > 8 || parseFloat(cs.left) > 8 ||
+      if (e.getBoundingClientRect().right > vw + 1 || e.offsetWidth > vw + 1 || parseFloat(cs.marginLeft) > 8 || parseFloat(cs.left) > 8 ||
           cs.float !== 'none' || /px/.test(e.style.width || '')) {
         e.style.setProperty('width', 'auto', 'important');
         e.style.setProperty('max-width', '100%', 'important');
@@ -123,6 +123,7 @@
         e.style.setProperty('left', 'auto', 'important');
         e.style.setProperty('float', 'none', 'important');
         e.style.setProperty('box-sizing', 'border-box', 'important');
+        e.style.setProperty('clear', 'both', 'important');
       }
     }
   }
