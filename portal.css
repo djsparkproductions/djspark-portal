@@ -453,3 +453,4 @@ html.djsp .djsp-menu-head { display: none; }
   html.djsp .djsp-menu-item { min-height: 48px; box-sizing: border-box; font-size: 15px; }
   html.djsp .djsp-menu-item:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 }
+html.djsp .djsp-menu-count:empty { display: none; }
