@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're booked! | DJ Spark Productions</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg:#0e0c13; --card:#1d1827; --line:#33294a; --text:#ece8f3; --muted:#a99cbd; --accent:#c25bff; --accent-dark:#8e3fd0; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg) url('https://images.squarespace-cdn.com/content/5f70fb157f499401bc36dddb/4a932d23-7c93-41ad-ad89-c32472d9978c/117736523_3557111257633554_8948471159546290973_o.jpg') no-repeat center center fixed;
+    background-size: cover;
+    display: flex; align-items: center; justify-content: center; padding: 24px 14px;
+  }
+  .card {
+    width: 100%; max-width: 620px; background: rgba(17,14,24,.94); border: 1px solid var(--line);
+    border-radius: 18px; padding: 30px 28px; box-shadow: 0 18px 50px rgba(0,0,0,.5);
+  }
+  .eyebrow { color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 8px; }
+  h1 { font-size: 32px; line-height: 1.15; margin: 0 0 12px; }
+  p { line-height: 1.55; margin: 0 0 14px; color: var(--muted); font-size: 16px; }
+  p strong { color: var(--text); }
+  ol { list-style: none; padding: 0; margin: 20px 0; counter-reset: s; }
+  li { counter-increment: s; position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 14px 52px; margin-bottom: 10px; }
+  li::before { content: counter(s); position: absolute; left: 14px; top: 14px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-dark); color: #fff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+  li b { display: block; color: #fff; margin-bottom: 3px; }
+  li span { color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .btn { display: inline-block; text-decoration: none; padding: 13px 22px; border-radius: 999px; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-dark)); box-shadow: 0 8px 22px rgba(194,91,255,.35); }
+  .small { font-size: 13px; margin-top: 18px; }
+  a { color: #e5b8ff; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">DJ Spark Productions</p>
+    <h1>You're booked! 🎉</h1>
+    <p>Thank you for signing. We can't wait to celebrate with you. Here's what happens next:</p>
+    <ol>
+      <li><b>Watch your email for your retainer invoice</b><span>It comes from <strong>DJ Spark Productions</strong> through QuickBooks, usually within a few hours. Tap <strong>Review and pay</strong> in that email to pay securely by bank transfer or card.</span></li>
+      <li><b>Your final balance invoice comes too</b><span>It arrives with the retainer invoice and isn't due until about 30 days before your event. You can pay it any time before then.</span></li>
+      <li><b>Start planning whenever you're ready</b><span>Your Wedding Plan in your client portal saves as you go. The <strong>Make a Payment</strong> button there also opens your invoice.</span></li>
+    </ol>
+    <a class="btn" href="https://planning.djsparkproductions.com/clientlogon.asp?djidnumber=27696">Go to your client portal</a>
+    <p class="small">No invoice after a day? Check your spam folder, then reply to any of our emails and we'll resend it.</p>
+  </main>
+</body>
+</html>
