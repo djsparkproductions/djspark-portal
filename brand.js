@@ -6,7 +6,7 @@
  */
 (function () {
   'use strict';
-  var VERSION = '0.1.6';
+  var VERSION = '0.1.7';
   var FOR_EVERYONE = false;
   var ONLY_CLIENTS = ['449627']; // ZZ TEST Jordan Taylor
   var ONLY_EVENTS = ['510835'];  // ZZ TEST - Jordan & Taylor's Wedding
@@ -196,6 +196,21 @@
     });
   }
 
+  // DJEP's mobile portal pushes the content box ~70px right, off the edge of the
+  // screen. On phones, pin it to the left edge (the planner does the same).
+  function fitPhone() {
+    if (window.innerWidth > 820 || document.documentElement.classList.contains('djsp')) return;
+    var c = document.getElementById('djep-content');
+    for (var e = c; e && e !== document.body; e = e.parentElement) {
+      ['position:static', 'left:auto', 'transform:none', 'float:none', 'clear:both',
+       'width:auto', 'max-width:100%', 'margin-left:0', 'box-sizing:border-box'].forEach(function (p) {
+        var kv = p.split(':');
+        e.style.setProperty(kv[0], kv[1], 'important');
+      });
+    }
+    if (c) c.style.setProperty('margin-right', '0', 'important');
+  }
+
   ready(function () {
     try {
       if (!switchedOn()) return;
@@ -203,6 +218,7 @@
       var box = document.querySelector('.djep-welcometextbox');
       if (box) welcome(box);
       directPlanLinks();
+      fitPhone();
     } catch (err) {
       document.documentElement.classList.remove('djsb');
       if (window.console) console.warn('DJ Spark brand theme off:', err);
